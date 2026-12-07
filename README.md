@@ -13,11 +13,23 @@ To write a python program to perform stop and wait protocol
 ```
 import socket 
 s=socket.socket() 
+s.connect(('localhost',8000)) 
+while True: 
+    data=s.recv(1024).decode() 
+    if not data: 
+        break 
+    print(data) 
+    s.send("Acknowledgement Recived".encode()) 
+```
+## server.py
+```
+import socket 
+s=socket.socket() 
 s.bind(('localhost',8000)) 
 s.listen(5) 
 c,addr=s.accept() 
 while True: 
-    i=input("Enter a data: ") 
+    i=input("Enter a sequence: ") 
     c.send(i.encode()) 
     ack=c.recv(1024).decode() 
     if ack: 
@@ -27,17 +39,8 @@ while True:
         c.close() 
         break 
 ```
-## server.py
-```
-import socket 
-s=socket.socket() 
-s.connect(('localhost',8000)) 
-while True: 
-    print(s.recv(1024).decode()) 
-    s.send("Acknowledgement Recived".encode())
-```
 ## OUTPUT
-<img width="1920" height="1082" alt="image" src="https://github.com/user-attachments/assets/8f52eca3-ec52-46ec-95e7-cd62c9478b5a" />
+<img width="1921" height="1082" alt="image" src="https://github.com/user-attachments/assets/a209aaca-8c61-491c-80d6-7b6d3c7eacec" />
 
 ## RESULT
 Thus, python program to perform stop and wait protocol was successfully executed.
